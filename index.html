@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Flower Card</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      font-family: Georgia, serif;
+      background:
+        radial-gradient(circle at top, rgba(35, 35, 70, 0.8), rgba(2, 5, 20, 1) 55%),
+        linear-gradient(to bottom, #071021, #02040d 75%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: white;
+      padding: 30px 0;
+    }
+
+    .glow-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #f6ef7b;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #f6ef7b, 0 0 20px #f6ef7b;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .card {
+      width: 1000px;
+      max-width: 94%;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 30px 35px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(4px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .flower-scene {
+      width: 46%;
+      min-height: 520px;
+      position: relative;
+    }
+
+    .message-box {
+      width: 50%;
+      padding: 20px 10px 20px 20px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .message-box h1 {
+      font-size: 3rem;
+      color: #ffb6cf;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255, 182, 207, 0.35);
+    }
+
+    .message-box h2 {
+      font-size: 1.7rem;
+      color: #ffd7e4;
+      font-weight: normal;
+      margin-bottom: 16px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .music-btn, .replay-btn {
+      border: none;
+      background: rgba(255, 182, 207, 0.16);
+      color: #ffdce8;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .music-btn:hover, .replay-btn:hover {
+      background: rgba(255, 182, 207, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .letter {
+      font-size: 1.08rem;
+      line-height: 1.95;
+      color: #f5eaf0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 25px rgba(255, 182, 207, 0.06);
+      white-space: pre-wrap;
+      max-height: 340px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .letter::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .letter::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+    }
+
+    .letter::-webkit-scrollbar-thumb {
+      background: #f0a2be;
+      border-radius: 10px;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: #ffd6e6;
+      animation: blink 0.8s infinite;
+      font-weight: bold;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .flower {
+      position: absolute;
+      bottom: 60px;
+      width: 120px;
+      height: 320px;
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 8px;
+      height: 220px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, #3acf6c, #194b2a);
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(58, 207, 108, 0.18);
+    }
+
+    .leaf {
+      position: absolute;
+      width: 55px;
+      height: 28px;
+      background: linear-gradient(135deg, #16853d, #0b4d24);
+      border-radius: 100% 0 100% 0;
+      box-shadow: 0 0 8px rgba(20, 120, 60, 0.18);
+    }
+
+    .leaf.l1 { bottom: 80px; left: 14px; transform: rotate(-32deg); }
+    .leaf.l2 { bottom: 125px; right: 14px; transform: rotate(145deg); }
+    .leaf.l3 { bottom: 160px; left: 18px; transform: rotate(-18deg) scale(0.9); }
+
+    .bloom {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 90px;
+    }
+
+    .petal {
+      position: absolute;
+      background: linear-gradient(to bottom, #ffd9e6, #f6b8ca);
+      border-radius: 70% 70% 65% 65%;
+      box-shadow: 0 0 14px rgba(255, 200, 218, 0.22);
+    }
+
+    .petal.left {
+      width: 48px;
+      height: 72px;
+      left: 6px;
+      top: 16px;
+      transform: rotate(-55deg);
+      transform-origin: bottom right;
+    }
+
+    .petal.right {
+      width: 48px;
+      height: 72px;
+      right: 6px;
+      top: 16px;
+      transform: rotate(55deg);
+      transform-origin: bottom left;
+    }
+
+    .petal.top {
+      width: 54px;
+      height: 72px;
+      left: 28px;
+      top: 0;
+      border-radius: 70% 70% 80% 80%;
+    }
+
+    .center {
+      position: absolute;
+      left: 50%;
+      top: 43px;
+      transform: translateX(-50%);
+      width: 52px;
+      height: 18px;
+      background: radial-gradient(circle, #fffbd5 0%, #ffe98e 55%, #f7c85d 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255, 235, 145, 0.6);
+      z-index: 2;
+    }
+
+    .center::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 18px;
+      background: rgba(255,255,255,0.45);
+      border-radius: 50%;
+      filter: blur(4px);
+    }
+
+    .flower.one  { left: 20px;  transform: rotate(-8deg) scale(0.95); }
+    .flower.two  { left: 95px;  transform: rotate(5deg) scale(1.02); }
+    .flower.three{ left: 170px; transform: rotate(-2deg) scale(1.08); }
+    .flower.four { left: 255px; transform: rotate(7deg) scale(0.98); }
+
+    .grass {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      pointer-events: none;
+    }
+
+    .blade {
+      position: absolute;
+      bottom: 0;
+      width: 5px;
+      border-radius: 10px;
+      background: linear-gradient(to top, #06120a, #1b8b43);
+      transform-origin: bottom center;
+      opacity: 0.8;
+    }
+
+    .heart-ring {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border: 6px solid #f3a0bd;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ff98bc;
+      font-size: 30px;
+      opacity: 0.95;
+      box-shadow: 0 0 20px rgba(243, 160, 189, 0.15);
+      animation: floaty 4s ease-in-out infinite;
+    }
+
+    .heart-ring.small {
+      width: 58px;
+      height: 58px;
+      font-size: 22px;
+      border-width: 5px;
+    }
+
+    .heart-ring.tiny {
+      width: 46px;
+      height: 46px;
+      font-size: 18px;
+      border-width: 4px;
+    }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .ring1 { left: 10px; top: 180px; }
+    .ring2 { left: 280px; top: 20px; }
+    .ring3 { left: 330px; top: 150px; }
+    .ring4 { left: -5px; bottom: 10px; }
+
+    .mini-heart {
+      position: absolute;
+      color: #ff86ad;
+      font-size: 28px;
+      opacity: 0.9;
+      animation: floaty 3.5s ease-in-out infinite;
+    }
+
+    .mh1 { left: 220px; top: 245px; font-size: 22px; }
+    .mh2 { left: 360px; top: 185px; font-size: 16px; }
+
+    @media (max-width: 900px) {
+      .card {
+        flex-direction: column;
+        padding: 25px 20px 35px;
+      }
+
+      .flower-scene,
+      .message-box {
+        width: 100%;
+      }
+
+      .flower-scene {
+        min-height: 420px;
+      }
+
+      .message-box h1 {
+        font-size: 2.4rem;
+      }
+
+      .message-box h2 {
+        font-size: 1.4rem;
+      }
+
+      .letter {
+        max-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-dot" style="top: 8%; left: 12%; animation-delay: .4s;"></div>
+  <div class="glow-dot" style="top: 14%; left: 62%; animation-delay: 1s;"></div>
+  <div class="glow-dot" style="top: 20%; left: 70%; animation-delay: .7s;"></div>
+  <div class="glow-dot" style="top: 26%; left: 75%; animation-delay: 1.6s;"></div>
+  <div class="glow-dot" style="top: 34%; left: 67%; animation-delay: 1.2s;"></div>
+  <div class="glow-dot" style="top: 30%; left: 18%; animation-delay: 2s;"></div>
+  <div class="glow-dot" style="top: 12%; left: 82%; animation-delay: .8s;"></div>
+  <div class="glow-dot" style="top: 40%; left: 78%; animation-delay: 1.4s;"></div>
+
+  <div class="card">
+    <div class="flower-scene">
+      <div class="heart-ring ring1">❤</div>
+      <div class="heart-ring small ring2">❤</div>
+      <div class="heart-ring tiny ring3">❤</div>
+      <div class="heart-ring tiny ring4">❤</div>
+
+      <div class="mini-heart mh1">❤</div>
+      <div class="mini-heart mh2">❤</div>
+
+      <div class="flower one">
+        <div class="bloom">
+          <div class="petal left"></div>
+          <div class="petal right"></div>
+          <div class="petal top"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
+        <div class="leaf l3"></div>
+      </div>
+
+      <div class="flower two">
+        <div class="bloom">
+          <div class="petal left"></div>
+          <div class="petal right"></div>
+          <div class="petal top"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
+        <div class="leaf l3"></div>
+      </div>
+
+      <div class="flower three">
+        <div class="bloom">
+          <div class="petal left"></div>
+          <div class="petal right"></div>
+          <div class="petal top"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
+        <div class="leaf l3"></div>
+      </div>
+
+      <div class="flower four">
+        <div class="bloom">
+          <div class="petal left"></div>
+          <div class="petal right"></div>
+          <div class="petal top"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
+        <div class="leaf l3"></div>
+      </div>
+
+      <div class="grass">
+        <div class="blade" style="left: 22px; height: 130px; transform: rotate(-4deg);"></div>
+        <div class="blade" style="left: 52px; height: 85px; transform: rotate(22deg);"></div>
+        <div class="blade" style="left: 88px; height: 60px; transform: rotate(-28deg);"></div>
+        <div class="blade" style="left: 300px; height: 75px; transform: rotate(35deg);"></div>
+        <div class="blade" style="left: 350px; height: 125px; transform: rotate(-32deg);"></div>
+        <div class="blade" style="left: 390px; height: 100px; transform: rotate(12deg);"></div>
+      </div>
+    </div>
+
+    <div class="message-box">
+      <h1>Happy Birthday</h1>
+      <h2>Dear Ash,</h2>
+
+      <div class="controls">
+        <button class="music-btn" id="musicBtn">▶ Play Music</button>
+        <button class="replay-btn" id="replayBtn">↺ Replay Letter</button>
+      </div>
+
+      <div class="letter" id="letterBox"><span class="cursor">|</span></div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const fullLetter = `I just wanted to greet you a happy birthday and wish you a really beautiful day.
+
+Even though we haven’t known each other for that long, I’m genuinely glad that we got to meet and start talking. I appreciate our little conversations more than you know.
+
+You seem like a really kind and lovely person, and I hope today brings you happiness, peace, and so many reasons to smile.
+
+May this new year of your life be full of good memories, blessings, and moments that make your heart feel light.
+
+Take care always, and enjoy your special day.
+
+— From someone happy to know you`;
+
+    const letterBox = document.getElementById("letterBox");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const replayBtn = document.getElementById("replayBtn");
+
+    let index = 0;
+    let typingTimer;
+
+    function typeLetter() {
+      clearInterval(typingTimer);
+      index = 0;
+      letterBox.innerHTML = '<span class="cursor">|</span>';
+      letterBox.scrollTop = 0;
+
+      typingTimer = setInterval(() => {
+        if (index < fullLetter.length) {
+          const currentText = fullLetter.substring(0, index + 1)
+            .replace(/\n/g, "<br>");
+          letterBox.innerHTML = currentText + '<span class="cursor">|</span>';
+          letterBox.scrollTop = letterBox.scrollHeight;
+          index++;
+        } else {
+          clearInterval(typingTimer);
+          letterBox.innerHTML = fullLetter.replace(/\n/g, "<br>");
+        }
+      }, 35);
+    }
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (music.paused) {
+          await music.play();
+          musicBtn.textContent = "❚❚ Pause Music";
+        } else {
+          music.pause();
+          musicBtn.textContent = "▶ Play Music";
+        }
+      } catch (error) {
+        alert("Add a file named music.mp3 in the same folder as this HTML first.");
+      }
+    });
+
+    replayBtn.addEventListener("click", () => {
+      typeLetter();
+    });
+
+    typeLetter();
+  </script>
+
+</body>
+</html>
